@@ -36,6 +36,14 @@ El commit no es fa. Els ganxos **no es pugen**: cada persona se l'ha d'instal·l
 !!! warning "Cap eina els troba tots"
     gitleaks reconeix formats (`ghp_…`, claus privades) i cadenes que semblen aleatòries. `Password: estiu2026` no ho sembla. Al [lab 2](labs/lab2-heretat.md), les dues eines del curs, amb les opcions de fàbrica, troben **3 dels 10** errors.
 
+I s'equivoquen també per l'altra banda. Prova-ho amb aquest mateix repositori:
+
+```bash
+gitleaks dir . --redact -v
+```
+
+Surten **dos avisos i cap secret**: un valor inventat a `simula.py` i una línia del menú del web. Mira'ls un per un abans de dir que són falsos: el dia que n'hi hagi un de bo, s'assemblarà a aquests.
+
 ### A GitHub
 
 Als repositoris públics, *Secret scanning* i *Push protection* són gratuïts: comprova que siguin actius a *Settings → Advanced Security*. En els privats, són de pagament i només per a organitzacions.
