@@ -15,7 +15,8 @@ token() { sudo -u git forgejo --config /etc/forgejo/app.ini admin user generate-
 $L3/installa.sh
 ok "respon i és la versió esperada" grep -q "15.0.15" <(forgejo --version)
 $L3/usuari.sh gitadmin gitadmin@empresa.lab --admin > "$t/admin"
-$L3/usuari.sh nora nora@empresa.lab > "$t/nora"; $L3/usuari.sh pau pau@empresa.lab >/dev/null
+$L3/usuari.sh nora nora@empresa.lab > "$t/nora"; $L3/usuari.sh pau pau@empresa.lab > "$t/pau"
+pw() { sed -n "s/.*password is '\(.*\)'.*/\1/p" "$t/$1"; }
 ok "la contrasenya surt una vegada"           grep -qi password "$t/admin"
 ok "sense entrar no es veu cap projecte (303/403)" grep -qE '^(303|403)$' <(codi "$W/explore/repos"; echo)
 ok "l'API anònima no respon dades (401/403)"  grep -qE '^(401|403)$' <(codi "$W/api/v1/repos/search"; echo)
@@ -26,6 +27,7 @@ echo "systemd-analyze: $(systemd-analyze security forgejo --no-pager 2>/dev/null
 
 # El compte acabat de crear ha de canviar la contrasenya; a la prova ho fa l'administració.
 for u in gitadmin nora pau; do sudo -u git forgejo --config /etc/forgejo/app.ini admin user must-change-password --unset "$u" >/dev/null 2>&1 || true; done
+
 TN=$(token nora write:repository,write:user,write:issue); TP=$(token pau write:repository,write:user,write:issue)
 api POST /user/repos "$TN" -d '{"name":"web","auto_init":true}' > "$t/r"
 ok "un repositori nou és privat"              test "$(jq .private "$t/r")" = true
@@ -34,8 +36,10 @@ api PUT /repos/nora/web/collaborators/pau "$TN" -d '{"permission":"write"}'
 
 # SSH i signatures
 for u in nora pau; do ssh-keygen -q -t ed25519 -N '' -C "$u" -f "$t/$u.key"; done
-api POST /user/keys "$TN" -d "{\"title\":\"portàtil\",\"key\":\"$(cat "$t/nora.key.pub")\"}" >/dev/null
-api POST /user/keys "$TP" -d "{\"title\":\"portàtil\",\"key\":\"$(cat "$t/pau.key.pub")\"}" >/dev/null
+clau() { echo "{\"title\":\"portàtil\",\"key\":\"$(cat "$t/$1.key.pub")\"}"; }
+ok "amb un token no es pot afegir una clau (401)" test "$(codi -H "Authorization: token $TN" -H 'Content-Type: application/json' -d "$(clau nora)" "$W/api/v1/user/keys")" = 401
+for u in nora pau; do
+  ok "clau SSH de $u, amb la contrasenya"     test "$(codi -u "$u:$(pw $u)" -H 'Content-Type: application/json' -d "$(clau $u)" "$W/api/v1/user/keys")" = 201; done
 ssh-keyscan -p 2222 "$NOM" > "$t/kh" 2>/dev/null
 s() { echo "ssh -i $t/$1.key -o IdentitiesOnly=yes -o UserKnownHostsFile=$t/kh"; }
 GIT_SSH_COMMAND=$(s nora) git clone -q "ssh://git@$NOM:2222/nora/web.git" "$t/web"; cd "$t/web"
