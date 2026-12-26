@@ -4,7 +4,7 @@ Consultada el 26/12/2026.
 
 ## Git
 
-- [Documentació de Git](https://git-scm.com/docs) i el llibre [Pro Git](https://git-scm.com/book/ca/v2), gratuït i en part en català
+- [Documentació de Git](https://git-scm.com/docs) i el llibre [Pro Git](https://git-scm.com/book/es/v2), gratuït i en castellà
 - [Canvis previstos per a Git 3.0](https://git-scm.com/docs/BreakingChanges)
 - [git-filter-repo](https://github.com/newren/git-filter-repo)
 
