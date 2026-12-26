@@ -44,7 +44,7 @@ Es genera amb [Zensical](https://zensical.org/) i es publica a GitHub Pages amb 
 | Forgejo Runner | 13.3.0 | `exemples/lab4-flux/runner.sh`: versió i empremta, **a mà** |
 | gitleaks | 8.30.1 | `exemples/eines/installa-gitleaks.sh`, **a mà** |
 | zizmor | 1.33.1 | `exemples.yml`, `auditoria.yml` i la portada, **a mà** |
-| Zensical | 0.1.5 (beta, MIT) | Dependabot |
+| Zensical | 0.1.8 (beta, MIT) | Dependabot |
 
 - `exemples.yml`: totes les proves, quan canvien els guions i l'1 de cada mes. `auditoria.yml`: `pip-audit`, ShellCheck, zizmor i enllaços. Dependabot, cada dilluns.
 - **Forgejo té pedaços de seguretat sovint.** Subscriu-te als avisos: Dependabot no els vigila.
