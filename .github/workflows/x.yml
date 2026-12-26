@@ -4,26 +4,17 @@ permissions: {}
 jobs:
   forgejo:
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions: {contents: read}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
       - run: |
-          cd /tmp; git --version; apt-cache policy gitleaks git-filter-repo forgejo zizmor | grep -E "^[a-z]|Cand"; docker --version; zstd --version; ls /usr/bin/zstd
+          cd /tmp; apt-cache policy git | head -8
           gpg -q --keyserver hkps://keys.openpgp.org --recv EB114F5E6C0DC2BCDD183550A4B61A2DC5923710
-          B=https://code.forgejo.org/forgejo
-          curl -fsSL -O $B/forgejo/releases/download/v15.0.15/forgejo-15.0.15-linux-amd64 -O $B/forgejo/releases/download/v15.0.15/forgejo-15.0.15-linux-amd64.asc
-          gpg --verify forgejo-15.0.15-linux-amd64.asc forgejo-15.0.15-linux-amd64; sha256sum forgejo-15*64
-          curl -fsS "https://code.forgejo.org/api/v1/repos/forgejo/runner/releases?limit=4" | jq -r '.[]|[.tag_name,.published_at]|@tsv'
-          curl -fsS "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases?limit=6" | jq -r '.[]|[.tag_name,.published_at]|@tsv' || true
-          V=$(curl -fsS "https://code.forgejo.org/api/v1/repos/forgejo/runner/releases/latest" | jq -r .tag_name); N=${V#v}
-          curl -fsSL -O $B/runner/releases/download/$V/forgejo-runner-$N-linux-amd64 -O $B/runner/releases/download/$V/forgejo-runner-$N-linux-amd64.asc
-          gpg --verify forgejo-runner-$N-linux-amd64.asc forgejo-runner-$N-linux-amd64; sha256sum forgejo-runner*64
-          chmod +x forgejo*64; ./forgejo-runner-$N-linux-amd64 generate-config; ./forgejo-15.0.15-linux-amd64 admin user create --help; ./forgejo-15.0.15-linux-amd64 forgejo-cli actions register --help
-          curl -fsSL "https://codeberg.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.15.md" | head -40
-  gitlab:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - run: |
-          docker run -d --name gl --shm-size 256m gitlab/gitlab-ce:latest; docker image ls
-          s=$(date +%s); for i in $(seq 100); do docker exec gl curl -fs http://localhost/-/readiness >/dev/null 2>&1 && break; sleep 10; done; echo "arrencada $(( $(date +%s)-s )) s"
-          docker exec gl cat /opt/gitlab/version-manifest.txt | head -1; sleep 420; for i in 1 2 3; do docker stats --no-stream --format '{{.MemUsage}} {{.CPUPerc}}' gl; sleep 20; done; nproc; free -m
+          B=https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64
+          curl -fsSL -O $B -O $B.asc; gpg --verify *.asc; sha256sum forgejo-runner-13.3.0-linux-amd64 | tee h
+          cd - ; sed -i "s/@RVERSIO@/13.3.0/;s/@REMPREMTA@/$(cut -d' ' -f1 /tmp/h)/" exemples/lab4-flux/runner.sh
+      - run: sudo proves/prova-forgejo.sh --sí
+      - if: failure()
+        run: sudo journalctl -u forgejo -u forgejo-runner --no-pager | tail -60

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Ganxo de Git: atura el commit si hi ha un secret als canvis preparats.
+# Instal·lació, dins del repositori: cp pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit
+exec gitleaks git --pre-commit --staged --redact --no-banner

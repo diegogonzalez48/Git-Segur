@@ -1,0 +1,12 @@
+# MAL FET A PROPÒSIT. No el copiïs.
+name: Revisa la proposta
+on: pull_request
+jobs:
+  titol:
+    runs-on: laboratori
+    env:
+      CLAU_WEB: ${{ secrets.CLAU_WEB }}
+    steps:
+      - name: Mira el títol
+        run: |
+          echo "Revisant: ${{ github.event.pull_request.title }}"

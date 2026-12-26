@@ -1,0 +1,13 @@
+name: Revisa la proposta
+on: pull_request
+permissions: {}
+jobs:
+  titol:
+    runs-on: laboratori
+    timeout-minutes: 5
+    steps:
+      - name: Mira el títol
+        env:
+          TITOL: ${{ github.event.pull_request.title }}
+        run: |
+          printf 'Revisant: %s\n' "$TITOL"
