@@ -1,0 +1,42 @@
+name: Proves dels laboratoris
+
+on:
+  push:
+    branches: [main]
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  pull_request:
+    paths: ["exemples/**", "proves/**", ".github/workflows/exemples.yml"]
+  schedule:
+    # El dia 1 de cada mes: si un paquet nou d'Ubuntu trenca res, es veu aquí.
+    - cron: "41 5 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  labs:
+    name: Labs 1, 2 i 4 (simulador)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -q && sudo apt-get install -y -q git-filter-repo python3-yaml pipx
+      - run: sudo exemples/eines/installa-gitleaks.sh
+      - run: pipx install zizmor==1.33.1
+      - run: proves/prova.sh
+
+  forgejo:
+    name: Labs 3 i 4 amb Forgejo i un runner
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo proves/prova-forgejo.sh --sí

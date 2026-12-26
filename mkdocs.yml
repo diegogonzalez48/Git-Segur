@@ -1,0 +1,92 @@
+site_name: Git segur
+site_description: "Git des de zero, en equip i amb servidor propi, des de la ciberseguretat: secrets, signatures, workflows, Forgejo, GitHub i GitLab"
+site_author: Diego González
+site_url: https://diegogonzalez48.github.io/Git-Segur/
+repo_url: https://github.com/diegogonzalez48/Git-Segur
+repo_name: Git-Segur
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: material
+  language: ca
+  # Fonts del sistema: el navegador no contacta amb Google Fonts.
+  font: false
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: deep orange
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Mode fosc
+    - scheme: slate
+      primary: deep orange
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Mode clar
+nav:
+  - Inici: index.md
+  - Teoria:
+      - "Com llegir-la": teoria/index.md
+      - "T1 · La història d'un document": teoria/t1-historia.md
+      - "T2 · Molta gent alhora": teoria/t2-equip.md
+      - "T3 · Qui ho ha escrit": teoria/t3-qui.md
+      - "T4 · El que no s'oblida": teoria/t4-secrets.md
+      - "T5 · Robots que treballen per tu": teoria/t5-robots.md
+      - "T6 · De qui és la casa": teoria/t6-casa.md
+  - "1 · Git":
+      - "L0 · Què és Git": l00-que-es.md
+      - "L1 · Commits, branques i conflictes": l01-commits.md
+      - "L2 · Desfer errors": l02-desfer.md
+  - "2 · En equip":
+      - "L3 · Propostes i revisió": l03-equip.md
+      - "L4 · Qui ets": l04-identitat.md
+      - "L5 · Secrets": l05-secrets.md
+  - "3 · Màquines":
+      - "L6 · Automatitzar sense obrir la porta": l06-automatitzar.md
+      - "L7 · Un servidor propi": l07-forgejo.md
+      - "L8 · GitHub, GitLab o Forgejo": l08-comparativa.md
+  - "4 · Laboratoris":
+      - "Lab 1 · La clau filtrada": labs/lab1-clau.md
+      - "Lab 2 · El repositori heretat": labs/lab2-heretat.md
+      - "Lab 3 · git01, i si crema": labs/lab3-forgejo.md
+      - "Lab 4 · El títol que executa ordres": labs/lab4-flux.md
+  - Annexos:
+      - "A · Full de referència": annexos/xuleta.md
+      - "B · Resolució de problemes": annexos/problemes.md
+      - "C · Plantilles": annexos/plantilles.md
+      - "D · Ús als mòduls": annexos/moduls.md
+  - Bibliografia oficial: bibliografia.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  # Inclou els fitxers de exemples/ dins les pàgines: el que es llegeix és el que s'ha executat.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
