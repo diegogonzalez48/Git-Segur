@@ -16,10 +16,7 @@ Cada còpia (*clone*) porta **tota** la història. És una virtut quan crema el 
 
 ## Les quatre estacions
 
-```text
- carpeta  ──git add──►  preparat  ──git commit──►  història local  ──git push──►  servidor
- (hi treballes)         (tria què hi va)           (ja és per sempre)              (ho veu tothom)
-```
+[![Carpeta, preparat, història local i servidor, amb les ordres d'anada i de tornada](assets/images/quatre-estacions.svg){ width="800" loading=lazy }](assets/images/quatre-estacions.svg)
 
 - **Commit**: una foto de tota la carpeta, amb autor, data i missatge.
 - **Branca**: una etiqueta que apunta a un commit i avança amb tu.
