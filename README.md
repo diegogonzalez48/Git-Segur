@@ -49,4 +49,6 @@ Es genera amb [Zensical](https://zensical.org/) i es publica a GitHub Pages amb 
 - `exemples.yml`: totes les proves, quan canvien els guions i l'1 de cada mes. `auditoria.yml`: `pip-audit`, ShellCheck, zizmor i enllaços. Dependabot, cada dilluns.
 - **Forgejo té pedaços de seguretat sovint.** Subscriu-te als avisos: Dependabot no els vigila.
 
+Els dibuixos són a `docs/assets/images/` i es generen amb `python3 eines/dibuixos/genera.py` (només biblioteca estàndard). No es retoquen a mà.
+
 Contingut: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca).

@@ -9,6 +9,8 @@ GitGuardian, una empresa que ven detecció de secrets, en va comptar uns **29 mi
 
 ## Tres barreres
 
+[![El ganxo, la protecció en pujar i l'escaneig, i què fer si el secret ha passat](assets/images/tres-barreres.svg){ width="800" loading=lazy }](assets/images/tres-barreres.svg)
+
 | On | Eina | Què atura | Com es salta |
 | --- | --- | --- | --- |
 | Abans del commit | gitleaks, com a ganxo | El que té forma de secret | `--no-verify` |

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">reset fa veure que no ha passat; revert ho diu</title>
+<desc id="d">Partint dels commits A, B i C, reset deixa la branca a B i C desapareix. Revert afegeix un commit nou que fa el contrari de C i conserva tota la història.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="408" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">reset fa veure que no ha passat; revert ho diu</text>
+<text x="28" y="80" font-size="15" fill="#48606a" text-anchor="start" font-weight="700">Abans</text>
+<circle cx="250" cy="76" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="250" y="82" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">A</text>
+<circle cx="340" cy="76" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="340" y="82" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">B</text>
+<circle cx="430" cy="76" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="430" y="82" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">C</text>
+<polyline points="274,76 316,76" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="364,76 406,76" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<rect x="484.5" y="64.1" width="51" height="23.8" rx="6" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="510" y="80.9" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">main</text>
+<rect x="28" y="118" width="744" height="92" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="42" y="141" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">git reset HEAD~1</text>
+<circle cx="250" cy="166" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="250" y="172" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">A</text>
+<circle cx="340" cy="166" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="340" y="172" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">B</text>
+<polyline points="274,166 316,166" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="364,166 406,166" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="430" cy="166" r="22" fill="#ffffff" stroke="#b3261e" stroke-width="2.4" stroke-dasharray="5 4"/>
+<text x="430" y="172" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">C</text>
+<text x="480" y="160" font-size="14" fill="#17313a" text-anchor="start" font-weight="600">C desapareix de la branca.</text>
+<text x="480" y="180" font-size="14" fill="#b3261e" text-anchor="start" font-weight="700">Només si encara no l&#x27;has pujat.</text>
+<rect x="28" y="222" width="744" height="92" rx="12" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="42" y="245" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">git revert C</text>
+<circle cx="250" cy="270" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="250" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">A</text>
+<circle cx="326" cy="270" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="326" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">B</text>
+<circle cx="402" cy="270" r="22" fill="#0b57a4" stroke="#0b57a4" stroke-width="2.4"/>
+<text x="402" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">C</text>
+<circle cx="478" cy="270" r="22" fill="#00695c" stroke="#00695c" stroke-width="2.4"/>
+<text x="478" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">C&#x27;</text>
+<polyline points="274,270 302,270" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="350,270 378,270" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="426,270 454,270" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round"/>
+<text x="518" y="264" font-size="14" fill="#17313a" text-anchor="start" font-weight="600">C&#x27; fa el contrari de C.</text>
+<text x="518" y="284" font-size="14" fill="#00695c" text-anchor="start" font-weight="700">A les branques compartides.</text>
+<rect x="28" y="330" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="354" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">reset i push --force obliga els altres a arreglar-ho, i pot esborrar la seva feina.</text>
+<text x="44" y="376" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">T&#x27;has equivocat amb el reset? git reflog recorda on era la branca.</text>
+</svg>

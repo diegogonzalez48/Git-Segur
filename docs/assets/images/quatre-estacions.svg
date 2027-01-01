@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 346" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Les quatre estacions d&#x27;un canvi</title>
+<desc id="d">La carpeta on es treballa, l&#x27;espai de preparats, la història local i el servidor. Add, commit i push porten el canvi endavant. Restore i reset el porten enrere. A partir del push ho veu tothom.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="f48606a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#48606a"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="344" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Les quatre estacions d&#x27;un canvi</text>
+<rect x="28.0" y="94.0" width="139.5" height="72" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="97.75" y="126.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">Carpeta</text>
+<text x="97.75" y="145.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">hi treballes</text>
+<rect x="229.5" y="94.0" width="139.5" height="72" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="299.25" y="126.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Preparat</text>
+<text x="299.25" y="145.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">tries què hi va</text>
+<polyline points="169.5,130 227.5,130" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="431.0" y="94.0" width="139.5" height="72" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="500.75" y="126.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">Història local</text>
+<text x="500.75" y="145.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">ja queda</text>
+<polyline points="371.0,130 429.0,130" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="632.5" y="94.0" width="139.5" height="72" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="702.25" y="126.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Servidor</text>
+<text x="702.25" y="145.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">ho veu tothom</text>
+<polyline points="572.5,130 630.5,130" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<text x="198.5" y="116" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">add</text>
+<text x="400.0" y="116" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">commit</text>
+<text x="601.5" y="116" font-size="14" fill="#17313a" text-anchor="middle" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">push</text>
+<polyline points="299.25,168 299.25,192 117.75,192 117.75,168" fill="none" stroke="#48606a" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#f48606a)"/>
+<rect x="138.5" y="181.375" width="140" height="21.25" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="208.5" y="196.375" font-size="12.5" fill="#48606a" text-anchor="middle" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">restore --staged</text>
+<polyline points="500.75,168 500.75,214 319.25,214 319.25,168" fill="none" stroke="#48606a" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#f48606a)"/>
+<rect x="328.5" y="203.375" width="163" height="21.25" rx="6" fill="#ffffff" stroke="#48606a" stroke-width="1.2"/>
+<text x="410.0" y="218.375" font-size="12.5" fill="#48606a" text-anchor="middle" font-weight="600" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">reset --soft HEAD~1</text>
+<polyline points="601.5,70 601.5,98" fill="none" stroke="#b3261e" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#fb3261e)"/>
+<text x="601.5" y="62" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">últim moment per revisar</text>
+<text x="702.25" y="196" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">d&#x27;aquí no s&#x27;esborra:</text>
+<text x="702.25" y="214" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">es corregeix amb revert</text>
+<rect x="28" y="244" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="268" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Abans de cada commit: git diff --staged. És el lloc més barat per enxampar una contrasenya.</text>
+<text x="44" y="290" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Un secret que ja és al servidor està perdut: s&#x27;anul·la primer, i després es decideix si es neteja.</text>
+<text x="44" y="312" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Cada còpia (clone) porta tota la història, també el que es va esborrar.</text>
+</svg>

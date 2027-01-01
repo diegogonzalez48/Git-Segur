@@ -18,10 +18,7 @@
 
 ## `reset` i `revert`
 
-```text
-reset:   A──B──C        →   A──B            C desapareix de la branca
-revert:  A──B──C        →   A──B──C──C'     C' fa el contrari de C, i tothom ho veu
-```
+[![reset treu el commit de la branca; revert n'afegeix un que fa el contrari](assets/images/reset-i-revert.svg){ width="800" loading=lazy }](assets/images/reset-i-revert.svg)
 
 `revert` és el camí a les branques compartides: no trenca la còpia de ningú i deixa constància. `reset` amb `push --force` obliga els altres a arreglar-ho.
 
